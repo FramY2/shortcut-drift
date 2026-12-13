@@ -1,0 +1,5 @@
+export { compare } from './runner.js'
+export { renderHTML, renderMarkdown, writeReport, summaryText } from './report.js'
+export { exitCode } from './compare.js'
+export { buildMatrix, validateSuite, strokeLabel } from './matrix.js'
+export { layouts, strokeForKey, strokeForCode } from './layouts.js'

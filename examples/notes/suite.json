@@ -1,0 +1,70 @@
+{
+  "name": "Search shortcuts",
+  "layouts": [
+    "us",
+    "it",
+    "de",
+    "fr",
+    "es",
+    "gb"
+  ],
+  "ready": "#home",
+  "timeoutMs": 550,
+  "settleMs": 60,
+  "cases": [
+    {
+      "id": "search",
+      "label": "Open search",
+      "from": "#home",
+      "key": "/",
+      "expect": {
+        "focus": "#search",
+        "prevented": true
+      },
+      "guard": {
+        "layout": "us",
+        "expect": {
+          "focus": "#home",
+          "prevented": false
+        }
+      }
+    },
+    {
+      "id": "editing",
+      "label": "Keep typing in notes",
+      "from": "#notes",
+      "key": "/",
+      "expect": {
+        "focus": "#notes",
+        "prevented": false
+      }
+    },
+    {
+      "id": "help",
+      "label": "Show shortcut help",
+      "from": "#home",
+      "key": "?",
+      "expect": {
+        "visible": "#help",
+        "focus": "#close",
+        "prevented": true
+      }
+    },
+    {
+      "id": "position",
+      "label": "Select the first tool",
+      "from": "#home",
+      "code": "KeyY",
+      "modifiers": [
+        "Control"
+      ],
+      "expect": {
+        "text": {
+          "selector": "#tool",
+          "value": "Brush"
+        },
+        "prevented": true
+      }
+    }
+  ]
+}

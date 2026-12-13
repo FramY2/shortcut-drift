@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8">
+  <title>Documentation search</title>
+  <button id="start">Browse guides</button>
+  <label>Search guides <input id="search" type="search" data-hotkey="{{binding}}"></label>
+  <label>Feedback <textarea id="editor"></textarea></label>
+  <script type="module">
+    import { install } from './library.js'
+
+    install(document.querySelector('#search'))
+    document.querySelector('#start').dataset.ready = 'true'
+  </script>
+</html>

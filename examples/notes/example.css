@@ -1,0 +1,11 @@
+body { margin: 0; color: #172f2d; background: #f5f7f3; font: 1.075rem/1.5 system-ui, sans-serif }
+main { max-width: 36rem; margin: 4rem auto; padding: 0 1.5rem }
+label, input, textarea { display: block; width: 100%; margin-top: 1rem }
+input, textarea, button, kbd { font: inherit; background: white; border: 1px solid #879d96; border-radius: .4rem; padding: .5rem .85rem; box-sizing: border-box }
+input, textarea { margin-top: .35rem }
+button { cursor: pointer; color: white; background: #135948 }
+button:hover { background: #0c4033 }
+kbd { font: 600 1rem monospace; padding: .25rem .4rem }
+:focus { outline: 3px solid #127561; outline-offset: 3px }
+aside { border-top: 1px solid #aeb8b6; padding-top: 1rem }
+aside button { margin-top: 1rem }

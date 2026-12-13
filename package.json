@@ -1,0 +1,76 @@
+{
+  "name": "@framy2/shortcut-drift",
+  "version": "0.1.0",
+  "description": "Compare browser shortcut behavior across keyboard layouts and catch unintended triggers before merging.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/FramY2/shortcut-drift.git"
+  },
+  "homepage": "https://github.com/FramY2/shortcut-drift#readme",
+  "bugs": {
+    "url": "https://github.com/FramY2/shortcut-drift/issues"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=22.14"
+  },
+  "bin": {
+    "shortcut-drift": "bin/shortcut-drift.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "import": "./src/index.js"
+    },
+    "./schema.json": "./schema.json"
+  },
+  "files": [
+    "bin/",
+    "src/",
+    "examples/",
+    "docs/layouts.md",
+    "docs/usage.md",
+    "docs/ci.md",
+    "docs/demo.html",
+    "docs/results.md",
+    "docs/libraries.md",
+    "docs/report.png",
+    "CONTRIBUTING.md",
+    "schema.json",
+    "THIRD_PARTY_NOTICES.md"
+  ],
+  "scripts": {
+    "test": "node --test --test-concurrency=1 \"test/*.test.js\"",
+    "demo": "node bin/shortcut-drift.js demo --out reports/demo",
+    "demo:firefox": "node bin/shortcut-drift.js demo --browser firefox --out reports/firefox",
+    "test:types": "tsc -p tsconfig.json",
+    "test:unit": "node --test test/layouts.test.js test/matrix.test.js test/compare.test.js",
+    "test:integrations": "node --test test/libraries.test.js",
+    "test:report": "node --test test/report.test.js"
+  },
+  "keywords": [
+    "playwright",
+    "keyboard",
+    "internationalization",
+    "accessibility",
+    "hotkeys",
+    "testing",
+    "ci"
+  ],
+  "dependencies": {
+    "playwright": "1.63.0",
+    "ajv": "8.20.0"
+  },
+  "devDependencies": {
+    "@github/hotkey": "4.0.1",
+    "tinykeys": "4.0.1",
+    "axe-core": "4.14.1",
+    "@types/node": "22.19.15",
+    "typescript": "5.9.3"
+  }
+}

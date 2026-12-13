@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-__HASH__'; style-src 'unsafe-inline'; frame-src about:; base-uri 'none'; form-action 'none'">
+  <meta name="color-scheme" content="light">
+  <title>Shortcut Drift · Keyboard comparison</title>
+  <style>/*STYLE*/</style>
+</head>
+<body>
+  <a class="skip" href="#matrix">Skip to results</a>
+  <header class="mast">
+    <div class="wrap bar">
+      <div class="brand">
+        <svg width="37" height="37" viewBox="0 0 38 38" fill="none" aria-hidden="true">
+          <rect x="1" y="1" width="36" height="36" rx="10" fill="#143d35"/>
+          <path d="M9 24h7l8-13h5M9 28h9l8-13h3" stroke="#dcf48e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>Shortcut Drift
+      </div>
+      <span class="engine" id="engine"></span>
+      <button id="save" class="outline">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2v10m-4-4 4 4 4-4M3 13v4h14v-4"/></svg>
+        Save JSON
+      </button>
+    </div>
+  </header>
+  <main class="wrap">
+    <noscript>Enable JavaScript to inspect this offline report, or open the Markdown or JSON file alongside it.</noscript>
+    <div class="intro">
+      <div>
+        <h1 id="suite"></h1>
+        <p id="summary"></p>
+      </div>
+      <div class="builds">
+        <span id="baseName"></span>
+        <svg viewBox="0 0 20 20" aria-label="compared with"><path d="M2 10h15m-5-5 5 5-5 5"/></svg>
+        <span id="headName"></span>
+      </div>
+    </div>
+    <section id="explorer" aria-label="Selected test">
+      <div class="board">
+        <div class="board-heading">
+          <label>
+            <span class="sr">Keyboard layout</span>
+            <select id="layout"></select>
+          </label>
+          <div class="chord" id="chord"></div>
+        </div>
+        <div class="keyboard" id="keyboard" aria-hidden="true"></div>
+        <div class="fields">
+          <span>key <b id="key"></b></span>
+          <span>code <b id="code"></b></span>
+          <span>shiftKey <b id="shift"></b></span>
+        </div>
+      </div>
+      <div class="detail">
+        <div class="headline">
+          <span id="verdict"></span>
+          <div class="stepper">
+            <button type="button" id="prev" title="Previous test" aria-label="Previous test"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m12 4-6 6 6 6"/></svg></button>
+            <span id="position"></span>
+            <button type="button" id="next" title="Next test" aria-label="Next test"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m8 4 6 6-6 6"/></svg></button>
+          </div>
+        </div>
+        <div aria-live="polite" aria-atomic="true">
+          <span id="announcement" class="sr"></span>
+          <h2 id="caseTitle"></h2>
+          <p id="explain"></p>
+          <dl id="sides"></dl>
+        </div>
+        <div class="actions">
+          <button id="replay" class="primary" hidden>
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 3.5 16 10 6 16.5z"/></svg>Replay demo
+          </button>
+          <button id="snippet" class="outline" aria-expanded="false" aria-controls="repro">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m6 5-5 5 5 5m8-10 5 5-5 5M12 2 8 18"/></svg>
+            Playwright test
+          </button>
+        </div>
+        <p class="feedback" role="status" id="feedback"></p>
+      </div>
+    </section>
+    <section id="repro" hidden aria-labelledby="reproTitle">
+      <div class="section-head">
+        <h2 id="reproTitle">Reproduce this case</h2>
+        <button id="copy" class="outline">Copy code</button>
+      </div>
+      <p>Run this inside a Playwright test with a fresh page already open on your build.</p>
+      <pre tabindex="0" aria-label="Playwright code"><code id="testCode"></code></pre>
+      <p class="feedback" role="status" id="copyState"></p>
+    </section>
+    <section id="matrix" aria-labelledby="resultsTitle">
+      <div class="section-head">
+        <h2 id="resultsTitle">Test matrix</h2>
+        <label><span class="sr">Filter results</span><select id="filter"></select></label>
+      </div>
+      <div id="grid"></div>
+      <div id="legend"></div>
+    </section>
+    <footer>
+      <p id="scope">Synthetic DOM events on Windows keyboard layouts. Native typing, system shortcuts and IMEs are outside this test.</p>
+      <p id="identity">Shortcut Drift</p>
+    </footer>
+  </main>
+  <script type="application/json" id="payload">/*DATA*/</script>
+  <script>/*JS*/</script>
+  <!--NOTICES-->
+</body>
+</html>

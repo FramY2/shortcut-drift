@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8">
+  <title>Notebook commands</title>
+  <button id="start">Commands</button>
+  <div id="editor" contenteditable="true" role="textbox" aria-label="Note">Draft</div>
+  <dialog id="commands" aria-label="Commands">
+    <label>Find a command <input id="query" autofocus></label>
+  </dialog>
+  <script type="module">
+    import { tinykeys } from './library.js'
+
+    const start = document.querySelector('#start')
+    const showCommands = () => document.querySelector('#commands').showModal()
+    start.addEventListener('click', showCommands)
+    tinykeys(window, {
+      '{{binding}}': event => {
+        event.preventDefault()
+        showCommands()
+      },
+    })
+    start.dataset.ready = 'true'
+  </script>
+</html>

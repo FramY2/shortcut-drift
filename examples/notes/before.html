@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Notes · Shortcut Drift example</title>
+  <link rel="stylesheet" href="./example.css">
+</head>
+<body>
+  <main>
+    <h1>Notes</h1>
+    <p>Press <kbd>/</kbd> to search or <kbd>?</kbd> for help outside the editor.</p>
+    <button id="home" autofocus>Home</button>
+    <label>Search <input id="search" type="search" placeholder="Find a note"></label>
+    <label>Notes <textarea id="notes" rows="4">Mix flour and water. Let the dough rise.</textarea></label>
+    <p>Active tool &nbsp; <output id="tool">Pointer</output></p>
+    <aside id="help" hidden>
+      Press the physical <kbd>Ctrl</kbd> + <kbd>KeyY</kbd> position to select the brush.
+      <button id="close">Close help</button>
+    </aside>
+  </main>
+  <script src="./notes.js"></script>
+  <script>installSearch(event => event.key === '/')</script>
+</body>
+</html>

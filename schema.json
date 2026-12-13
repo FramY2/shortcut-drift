@@ -1,0 +1,233 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Shortcut Drift suite",
+  "description": "A local browser shortcut contract. Selectors are CSS. Key and code are mutually exclusive.",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 140,
+      "pattern": "\\S"
+    },
+    "layouts": {
+      "$ref": "#/definitions/layouts"
+    },
+    "ready": {
+      "$ref": "#/definitions/selector"
+    },
+    "timeoutMs": {
+      "type": "integer",
+      "minimum": 100,
+      "maximum": 30000
+    },
+    "settleMs": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 5000
+    },
+    "cases": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/case"
+      },
+      "minItems": 1,
+      "maxItems": 250,
+      "uniqueItems": false
+    }
+  },
+  "required": [
+    "name",
+    "layouts",
+    "cases"
+  ],
+  "additionalProperties": false,
+  "definitions": {
+    "layout": {
+      "enum": [
+        "us",
+        "it",
+        "de",
+        "fr",
+        "es",
+        "gb"
+      ]
+    },
+    "layouts": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/layout"
+      },
+      "minItems": 1,
+      "maxItems": 6,
+      "uniqueItems": true
+    },
+    "selector": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 512,
+      "pattern": "\\S"
+    },
+    "expect": {
+      "type": "object",
+      "properties": {
+        "focus": {
+          "$ref": "#/definitions/selector"
+        },
+        "visible": {
+          "$ref": "#/definitions/selector"
+        },
+        "hidden": {
+          "$ref": "#/definitions/selector"
+        },
+        "prevented": {
+          "type": "boolean"
+        },
+        "text": {
+          "type": "object",
+          "properties": {
+            "selector": {
+              "$ref": "#/definitions/selector"
+            },
+            "value": {
+              "type": "string",
+              "maxLength": 512
+            }
+          },
+          "required": [
+            "selector",
+            "value"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [],
+      "additionalProperties": false,
+      "minProperties": 1
+    },
+    "guard": {
+      "type": "object",
+      "properties": {
+        "layout": {
+          "$ref": "#/definitions/layout"
+        },
+        "expect": {
+          "$ref": "#/definitions/expect"
+        }
+      },
+      "required": [
+        "layout",
+        "expect"
+      ],
+      "additionalProperties": false
+    },
+    "case": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.-]{0,62}$"
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 150,
+          "pattern": "\\S"
+        },
+        "from": {
+          "$ref": "#/definitions/selector"
+        },
+        "key": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1,
+          "pattern": "^[^\\u0000-\\u001F\\u007F]$"
+        },
+        "code": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9]{0,30}$"
+        },
+        "shift": {
+          "type": "boolean"
+        },
+        "modifiers": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "Control",
+              "Alt",
+              "Meta"
+            ]
+          },
+          "minItems": 1,
+          "maxItems": 3,
+          "uniqueItems": true
+        },
+        "layouts": {
+          "$ref": "#/definitions/layouts"
+        },
+        "setup": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "click": {
+                "$ref": "#/definitions/selector"
+              }
+            },
+            "required": [
+              "click"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1,
+          "maxItems": 8,
+          "uniqueItems": false
+        },
+        "expect": {
+          "$ref": "#/definitions/expect"
+        },
+        "guard": {
+          "$ref": "#/definitions/guard"
+        }
+      },
+      "required": [
+        "id",
+        "from",
+        "expect"
+      ],
+      "additionalProperties": false,
+      "oneOf": [
+        {
+          "required": [
+            "key"
+          ],
+          "not": {
+            "required": [
+              "shift"
+            ]
+          }
+        },
+        {
+          "required": [
+            "code"
+          ],
+          "not": {
+            "required": [
+              "guard"
+            ]
+          }
+        }
+      ],
+      "not": {
+        "required": [
+          "key",
+          "code"
+        ]
+      }
+    }
+  }
+}
