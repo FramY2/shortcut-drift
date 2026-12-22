@@ -32,3 +32,8 @@ jobs:
       - if: runner.os == 'Linux'
         run: npm run demo:firefox -- --jobs 2
       - run: npm pack --dry-run
+      - name: Test the packed CLI and offline demo
+        shell: bash
+        run: |
+          archive=$(npm pack --silent --pack-destination "$RUNNER_TEMP")
+          node scripts/check-package.mjs "$RUNNER_TEMP/$archive"

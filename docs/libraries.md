@@ -2,7 +2,7 @@
 
 Both sample apps promise that typing `/` outside an editor opens a control. A US-only test passes before and after **both** changes. Adding Italian and German exposes a fix in one app and a regression in the other.
 
-Run `npm run test:integrations` from a checkout with the development dependencies and Playwright's Chromium installed. The [tests](../test/libraries.test.js) load the installed MIT-licensed browser modules in temporary local pages. Each comparison changes only the binding string. Neither test visits a live site.
+Run `npm run test:integrations` from a checkout with the development dependencies and Playwright's Chromium installed. The [tests](https://github.com/FramY2/shortcut-drift/blob/v0.1.0/test/libraries.test.js) load the installed MIT-licensed browser modules in temporary local pages. Each comparison changes only the binding string. Neither test visits a live site.
 
 ## What changed
 
@@ -11,9 +11,9 @@ Run `npm run test:integrations` from a checkout with the development dependencie
 | Documentation search, [@github/hotkey 4.0.1](https://www.npmjs.com/package/@github/hotkey/v/4.0.1) | `/` | `/,Shift+/` | Pass | Fixed | Fixed |
 | Notebook commands, [tinykeys 4.0.1](https://www.npmjs.com/package/tinykeys/v/4.0.1) | `[Shift]+/` | `/` | Pass | Regression | Regression |
 
-The [documentation page](../test/support/hotkey.html) registers its search field with `install()`. Adding a second [hotkey alias](https://github.com/github/hotkey#hotkey-string-format) lets the library focus that field for either form of slash.
+The [documentation page](https://github.com/FramY2/shortcut-drift/blob/v0.1.0/test/support/hotkey.html) registers its search field with `install()`. Adding a second [hotkey alias](https://github.com/github/hotkey#hotkey-string-format) lets the library focus that field for either form of slash.
 
-The [notebook](../test/support/tinykeys.html) uses a window callback to open a native dialog and focus its command field. Removing the [optional Shift modifier](https://github.com/jamiebuilds/tinykeys#keybinding-syntax) leaves only unshifted slash eligible. The regression belongs to the sample app's binding change. Both libraries keep the same version throughout.
+The [notebook](https://github.com/FramY2/shortcut-drift/blob/v0.1.0/test/support/tinykeys.html) uses a window callback to open a native dialog and focus its command field. Removing the [optional Shift modifier](https://github.com/jamiebuilds/tinykeys#keybinding-syntax) leaves only unshifted slash eligible. The regression belongs to the sample app's binding change. Both libraries keep the same version throughout.
 
 ## What Chromium observed
 
