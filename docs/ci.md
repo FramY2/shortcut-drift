@@ -12,7 +12,19 @@ npm test
 npm run demo
 ```
 
-The [repository workflow](../.github/workflows/test.yml) checks Node.js 22 and 24 on Linux and Windows. It also runs the demo in Firefox on Linux. It does not publish an npm package, open a pull request or create a release. The archive is usable without GitHub Actions.
+The [repository workflow](https://github.com/FramY2/shortcut-drift/blob/v0.1.0/.github/workflows/test.yml) checks Node.js 22 and 24 on Linux and Windows. It also runs the demo in Firefox on Linux. It does not publish an npm package, open a pull request or create a release. The archive is usable without GitHub Actions.
+
+## Check the installable archive
+
+After the source checks, run the following in Bash or Git Bash with Node.js, npm and tar on the path.
+
+```sh
+npm pack --dry-run
+archive=$(npm pack --silent)
+node scripts/check-package.mjs "$archive"
+```
+
+The check extracts the tarball outside the checkout, checks local Markdown links and opens the bundled demo in offline Chromium. It runs the extracted CLI with the dependencies from `npm ci`. The demo must exit 0, the Italian search regression must exit 1 and an incomplete comparison must exit 2. External links and heading anchors are outside this check.
 
 ## Compare two revisions of your app
 
